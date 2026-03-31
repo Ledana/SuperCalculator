@@ -20,7 +20,9 @@ namespace SuperCalculatorProgram
 
             while (true)
             {
-                if (!ui.ShouldContinue()) break;
+                try
+                {
+                    if (!ui.ShouldContinue()) break;
 
                 if (calculator.Calculations.Count > 0 && ui.HandleHistory(calculator, ref count))
                     continue;
@@ -33,8 +35,7 @@ namespace SuperCalculatorProgram
 
                 double cleanNum2 = ui.GetNumber("Type another number, and then press Enter");
 
-                try
-                {
+                
                     double result = calculator.DoOperation(cleanNum1, op, cleanNum2);
                     ui.PrintResult(result, ref count);
                 }
